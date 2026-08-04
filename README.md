@@ -1,75 +1,28 @@
-# React + TypeScript + Vite
+# Eventra Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Eventra is an event management application with a complete multi-screen UI, interactive event flows, and a native desktop wrapper.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React + TypeScript + Vite
+- Electron (desktop app runtime)
+- Electron Builder (Windows installer build)
 
-## React Compiler
+## Run Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `npm install` installs dependencies
+- `npm run dev` starts the web app in browser mode
+- `npm run desktop:dev` starts Vite and launches Eventra as a desktop app
+- `npm run build` creates production web build in `dist/`
+- `npm run desktop:build` creates a Windows desktop installer in `release/`
+- `npm run lint` runs ESLint checks
 
-## Expanding the ESLint configuration
+## Desktop App Files
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `electron/main.cjs` Electron main process and BrowserWindow config
+- `electron/preload.cjs` safe bridge for renderer access
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Notes
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- Desktop mode defaults to a large window and uses responsive desktop layout styles.
+- If port `5173` is busy, stop the running process and retry `npm run desktop:dev`.
