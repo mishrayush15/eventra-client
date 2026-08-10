@@ -26,7 +26,7 @@ const LandingScreen = ({ onOpenSavedEvents, onOpenNotifications, onOpenSearch, o
   ]
 
   return (
-    <main className="relative flex min-h-screen w-[min(100%,430px)] flex-col bg-white">
+    <main className="relative flex h-screen w-[min(100%,430px)] flex-col overflow-hidden bg-white">
       <div
         className={`absolute inset-0 z-20 bg-black/35 backdrop-blur-[1px] transition-opacity duration-300 ease-out ${
           isMenuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
@@ -79,12 +79,14 @@ const LandingScreen = ({ onOpenSavedEvents, onOpenNotifications, onOpenSearch, o
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col overflow-y-auto pb-16 sm:pb-18">
-        <LandingHeader
-          isMenuOpen={isMenuOpen}
-          onToggleMenu={() => setIsMenuOpen((open) => !open)}
-          onOpenProfile={onOpenProfile}
-        />
+      <div className="flex flex-1 min-h-0 flex-col overflow-y-auto pb-16 sm:pb-18">
+        <div className="sticky top-0 z-10 bg-white">
+          <LandingHeader
+            isMenuOpen={isMenuOpen}
+            onToggleMenu={() => setIsMenuOpen((open) => !open)}
+            onOpenProfile={onOpenProfile}
+          />
+        </div>
         <DiscoverCategories />
         <UpcomingEvents />
         <ExploreClubs />
