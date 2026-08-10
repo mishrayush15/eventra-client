@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
 
 :root {
 	font-family: 'Cormorant Garamond', Georgia, serif;
@@ -14,16 +14,11 @@
 	box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-	min-height: 100%;
-}
-
 body {
 	margin: 0;
 	min-height: 100vh;
 	background: #ffffff;
+	overflow-x: hidden;
 }
 
 button,
@@ -37,128 +32,4 @@ textarea {
 	display: flex;
 	justify-content: center;
 	min-height: 100vh;
-}
-
-.welcome-page {
-	width: min(100%, 430px);
-	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	background: #ffffff;
-}
-
-.welcome-hero {
-	min-height: 58vh;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: clamp(2.5rem, 8vw, 4rem) 1.25rem 2rem;
-	background: #e11d21;
-	color: #ffffff;
-	text-align: center;
-}
-
-.welcome-hero__copy {
-	width: 100%;
-	display: grid;
-	justify-items: center;
-	gap: 1rem;
-}
-
-.welcome-hero h1 {
-	margin: 0;
-	font-size: clamp(4.8rem, 18vw, 6.25rem);
-	font-weight: 500;
-	line-height: 0.9;
-	letter-spacing: -0.06em;
-}
-
-.welcome-hero p {
-	max-width: 14ch;
-	margin: 0;
-	font-size: clamp(1.9rem, 6vw, 2.35rem);
-	font-weight: 400;
-	line-height: 1.08;
-	letter-spacing: -0.03em;
-}
-
-.welcome-actions {
-	display: grid;
-	justify-items: center;
-	gap: 0.95rem;
-	padding-top: 0.8rem;
-}
-
-.welcome-button {
-	border: 0;
-	border-radius: 999px;
-	background: #ffffff;
-	color: #e11d21;
-	font-size: clamp(1.8rem, 5.4vw, 2.2rem);
-	font-weight: 500;
-	line-height: 1;
-	padding: 0.95rem 1.6rem;
-	box-shadow: 0 2px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(128, 18, 20, 0.08);
-	cursor: pointer;
-	transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.welcome-button:hover {
-	transform: translateY(-1px);
-	box-shadow: 0 3px 0 rgba(255, 255, 255, 0.12), 0 12px 26px rgba(128, 18, 20, 0.1);
-}
-
-.welcome-button:focus-visible {
-	outline: 3px solid rgba(255, 255, 255, 0.9);
-	outline-offset: 4px;
-}
-
-.welcome-button--primary {
-	min-width: min(100%, 13rem);
-	padding-inline: 1.75rem;
-}
-
-.welcome-button--secondary {
-	min-width: 8rem;
-	padding-inline: 1.65rem;
-}
-
-.welcome-divider {
-	font-size: clamp(1.9rem, 6vw, 2.45rem);
-	line-height: 1;
-	letter-spacing: 0.08em;
-}
-
-.welcome-art {
-	position: relative;
-	flex: 1;
-	min-height: 42vh;
-	display: grid;
-	place-items: center;
-	background: #ffffff;
-	overflow: hidden;
-}
-
-.welcome-art__image {
-	display: block;
-	width: 100%;
-	height: auto;
-	max-height: 100%;
-	object-fit: contain;
-	object-position: center bottom;
-}
-
-@media (max-width: 390px) {
-	.welcome-hero {
-		min-height: 56vh;
-	}
-
-	.welcome-art {
-		min-height: 44vh;
-	}
-
-	.welcome-art__image {
-		width: 100%;
-	}
 }

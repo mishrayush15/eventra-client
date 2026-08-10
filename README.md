@@ -11,11 +11,17 @@ Eventra is an event management application with a complete multi-screen UI, inte
 ## Run Commands
 
 - `npm install` installs dependencies
-- `npm run dev` starts the web app in browser mode
+- `npm run dev` starts the web app in browser mode and binds to the local network
 - `npm run desktop:dev` starts Vite and launches Eventra as a desktop app
 - `npm run build` creates production web build in `dist/`
 - `npm run desktop:build` creates a Windows desktop installer in `release/`
 - `npm run lint` runs ESLint checks
+
+## Mobile Testing on Wi-Fi
+
+- Start the app with `npm run dev`
+- Open the app from your phone using your laptop's local IP and port `5173`
+- Make sure both devices are on the same Wi-Fi network
 
 ## Desktop App Files
 
